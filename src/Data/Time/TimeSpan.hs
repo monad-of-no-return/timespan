@@ -24,12 +24,11 @@ newtype TimeSpan
   deriving (Show, Eq, Ord)
 
 instance Semigroup TimeSpan where
-    (<>) = mappend
+    (<>) (TimeSpan a) (TimeSpan b) = TimeSpan (a + b)
 
 -- | An empty `TimeSpan` is 0, and `mappend` is defined as addition
 instance Monoid TimeSpan where
     mempty = TimeSpan 0
-    mappend (TimeSpan a) (TimeSpan b) = TimeSpan (a + b)
 
 milliseconds :: Double -> TimeSpan
 milliseconds = TimeSpan
